@@ -150,10 +150,10 @@ The workflow prompt and shared instructions in `.github/workflows/shared/price-u
 - Edit only the workflow's provider YAML. Regenerate artifacts with `make build`, never by hand.
 - Run `make lint`, `make typecheck`, `make lint-go`, `make test`, `npm run ci`, and `make test-go` before proposing a PR.
   Update affected regression expectations in all three languages without weakening assertions.
-- Leave frozen v1 data, the unit registry, and published v2 schemas unchanged.
+- Leave frozen v1 data, the unit registry, and published v2 and v3 schemas unchanged.
 - Include official source URLs, unit conversions, validation results, unchecked findings, and the AI disclaimer in the PR body.
 
-The safe-output file allowlist permits only the covered providers, generated v2 and bundled data, the provider inventory, and
+The safe-output file allowlist permits only the covered providers, generated v2, v3 and bundled data, the provider inventory, and
 price regression assertions. It blocks code, dependencies, workflows, agent instructions, and registry changes. There is no
 fallback issue when PR creation fails. Its existing 10 MiB patch limit accommodates the generated full-data snapshot.
 Failures remain visible in Actions; Slack is reserved for created PRs.
@@ -178,7 +178,9 @@ This workflow's PRs are picked up by the next scan.
 
 The scan starts one job per proposal. Each job waits up to 30 minutes for CI, Macroscope, and cubic on the current head,
 so a slow proposal never delays another's watch or exhausts the job timeout. A skipped Macroscope check counts as its
-review, because Macroscope skips a diff it already reviewed; a skipped cubic check keeps waiting. Unresolved findings dispatch
+review, because Macroscope skips a diff it already reviewed; a skipped cubic check keeps waiting. cubic must have "Review PRs"
+turned on for `genai-prices-automation[bot]` in its [member settings](https://www.cubic.dev/settings?tab=members). Without it,
+cubic comments that it can't start, which isn't a finding, and the job times out waiting for its check. Unresolved findings dispatch
 `repair-price-update.md`, whose trusted job pushes a validated patch to the proposal's branch. Each proposal gets at most
 three repair attempts. The count and status live in a marker comment on the PR. The finisher never merges.
 
