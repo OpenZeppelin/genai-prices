@@ -34,23 +34,23 @@ The following providers are currently supported:
 
 [comment]: <> (providers-start)
 
-- [Anthropic](prices/providers/anthropic.yml) - 29 models
+- [Anthropic](prices/providers/anthropic.yml) - 31 models
 - [Arcee](prices/providers/arcee.yml) - 12 models
 - [Avian](prices/providers/avian.yml) - 24 models
-- [AWS Bedrock](prices/providers/aws.yml) - 130 models
+- [AWS Bedrock](prices/providers/aws.yml) - 141 models
 - [Microsoft Azure](prices/providers/azure.yml) - 25 models
-- [Baseten](prices/providers/baseten.yml) - 24 models
-- [Cerebras](prices/providers/cerebras.yml) - 8 models
+- [Baseten](prices/providers/baseten.yml) - 26 models
+- [Cerebras](prices/providers/cerebras.yml) - 9 models
 - [Cloudflare Workers AI](prices/providers/cloudflare.yml) - 59 models
 - [Cohere](prices/providers/cohere.yml) - 15 models
 - [Cursor](prices/providers/cursor.yml) - 8 models
-- [Databricks](prices/providers/databricks.yml) - 21 models
-- [Deepseek](prices/providers/deepseek.yml) - 8 models
-- [Doubleword](prices/providers/doubleword.yml) - 31 models
+- [Databricks](prices/providers/databricks.yml) - 23 models
+- [Deepseek](prices/providers/deepseek.yml) - 10 models
+- [Doubleword](prices/providers/doubleword.yml) - 34 models
 - [ElevenLabs](prices/providers/elevenlabs.yml) - 2 models
-- [Fireworks](prices/providers/fireworks.yml) - 54 models
+- [Fireworks](prices/providers/fireworks.yml) - 65 models
 - [GitHub Copilot](prices/providers/github_copilot.yml) - 51 models
-- [Google](prices/providers/google.yml) - 99 models
+- [Google](prices/providers/google.yml) - 103 models
 - [Groq](prices/providers/groq.yml) - 38 models
 - [HuggingFace (cerebras)](prices/providers/huggingface_cerebras.yml) - 3 models
 - [HuggingFace (fireworks-ai)](prices/providers/huggingface_fireworks-ai.yml) - 6 models
@@ -64,19 +64,19 @@ The following providers are currently supported:
 - [HuggingFace (sambanova)](prices/providers/huggingface_sambanova.yml) - 8 models
 - [HuggingFace (together)](prices/providers/huggingface_together.yml) - 36 models
 - [Meta](prices/providers/meta.yml) - 8 models
-- [MiniMax](prices/providers/minimax.yml) - 11 models
-- [Mistral](prices/providers/mistral.yml) - 53 models
-- [Modal](prices/providers/modal.yml) - 12 models
-- [MoonshotAi](prices/providers/moonshotai.yml) - 16 models
-- [Novita](prices/providers/novita.yml) - 117 models
-- [OpenAI](prices/providers/openai.yml) - 123 models
+- [MiniMax](prices/providers/minimax.yml) - 12 models
+- [Mistral](prices/providers/mistral.yml) - 58 models
+- [Modal](prices/providers/modal.yml) - 20 models
+- [MoonshotAi](prices/providers/moonshotai.yml) - 17 models
+- [Novita](prices/providers/novita.yml) - 119 models
+- [OpenAI](prices/providers/openai.yml) - 128 models
 - [OpenAI Decisions](prices/providers/openai_decisions.yml) - 1 models
-- [OpenRouter](prices/providers/openrouter.yml) - 982 models
-- [OVHcloud AI Endpoints](prices/providers/ovhcloud.yml) - 28 models
-- [Perplexity](prices/providers/perplexity.yml) - 27 models
-- [QuickSilver Pro](prices/providers/quicksilverpro.yml) - 86 models
-- [Together AI](prices/providers/together.yml) - 101 models
-- [TypeSafe](prices/providers/typesafe.yml) - 2 models
+- [OpenRouter](prices/providers/openrouter.yml) - 999 models
+- [OVHcloud AI Endpoints](prices/providers/ovhcloud.yml) - 30 models
+- [Perplexity](prices/providers/perplexity.yml) - 29 models
+- [QuickSilver Pro](prices/providers/quicksilverpro.yml) - 97 models
+- [Together AI](prices/providers/together.yml) - 105 models
+- [TypeSafe](prices/providers/typesafe.yml) - 3 models
 - [Voyage AI](prices/providers/voyageai.yml) - 24 models
 - [X AI](prices/providers/x_ai.yml) - 22 models
 - [Z.AI](prices/providers/zai.yml) - 19 models
@@ -104,20 +104,8 @@ See the [Rust README](packages/rust/README.md) for instructions on how to instal
 
 ### Download data
 
-Price data is available in the following files:
-
-- [`prices/new_data/v2/data.json`](prices/new_data/v2/data.json) - current generated pricing data for packages that bundle the static unit registry
-- [`prices/new_data/v2/data.schema.json`](prices/new_data/v2/data.schema.json) - JSON Schema for the full v2 data
-- [`prices/new_data/v2/data_slim.json`](prices/new_data/v2/data_slim.json) - compact v2 pricing data with free models and long metadata removed
-- [`prices/new_data/v2/data_slim.schema.json`](prices/new_data/v2/data_slim.schema.json) - JSON Schema for the slim v2 data
-
-The v1 files below are **frozen**: they remain available so released clients keep working, but they no
-longer receive provider, model or price updates. Use the v2 files above for anything new.
-
-- [`prices/data.json`](prices/data.json) - frozen v1-compatible provider and model pricing data
-- [`prices/data.schema.json`](prices/data.schema.json) - JSON Schema published alongside frozen v1 `data.json`
-- [`prices/data_slim.json`](prices/data_slim.json) - frozen slim v1-compatible data with long fields and free models removed
-- [`prices/data_slim.schema.json`](prices/data_slim.schema.json) - JSON Schema published alongside frozen v1 `data_slim.json`
+See the [pricing data guide](prices/README.md#download-data) for full and slim JSON downloads,
+schemas and guidance on choosing a version.
 
 Feel free to download these files and use them as you wish. We would be grateful if you would reference this
 project wherever you use it and [contribute](#contributing) back to the project if you find any errors.
